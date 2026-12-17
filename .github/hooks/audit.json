@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "node .github/hooks/log-tool-use.cjs",
+        "powershell": "& \"C:\\Program Files\\nodejs\\node.exe\" .github/hooks/log-tool-use.cjs",
+        "timeoutSec": 10
+      }
+    ],
+    "postToolUse": [
+  {
+    "type": "command",
+    "powershell": "& \"C:\\Program Files\\nodejs\\node.exe\" .github/hooks/log-post-tool-use.cjs",
+    "cwd": ".",
+    "timeoutSec": 10
+  }
+]
+  }
+}
