@@ -5,17 +5,33 @@ const newGameButton = document.getElementById("newGameButton");
 
 const message = document.getElementById("message");
 const attempts = document.getElementById("attempts");
+let gameOver = false;
 
 async function submitGuess() {
 
-    const guess = guessInput.value.trim();
+    if (gameOver) {
+        return;
+    }
 
-    if (guess === "" || !Number.isInteger(Number(guess))) {
+    // Match Java String.trim(), which removes characters through U+0020.
+    const guess = guessInput.value.replace(
+        /^[\u0000-\u0020]+|[\u0000-\u0020]+$/g,
+        ""
+    );
+
+    if (guess === "" || !/^[+-]?\d+$/.test(guess)) {
         showMessage("Please enter a valid whole number.", "error");
         return;
     }
 
     const number = Number(guess);
+
+    if (!Number.isSafeInteger(number)
+            || number < -2147483648
+            || number > 2147483647) {
+        showMessage("Please enter a valid whole number.", "error");
+        return;
+    }
 
     if (number < 1 || number > 100) {
         showMessage("Enter a number between 1 and 100.", "error");
@@ -42,16 +58,19 @@ async function submitGuess() {
         }
 
         attempts.textContent = result.attempts;
+        gameOver = Boolean(result.gameOver);
 
         if (result.correct) {
             showMessage(result.message, "success");
-            guessInput.disabled = true;
-            guessButton.disabled = true;
-        } else if (result.gameOver) {
+        } else if (gameOver) {
             showMessage(result.message, "error");
-            guessInput.disabled = true;
         } else {
             showMessage(result.message, "normal");
+        }
+
+        if (gameOver) {
+            guessInput.disabled = true;
+            guessButton.disabled = true;
         }
 
         guessInput.value = "";
@@ -87,6 +106,7 @@ async function startNewGame() {
 
         attempts.textContent = "0";
         guessInput.value = "";
+        gameOver = false;
 
         guessInput.disabled = false;
         guessButton.disabled = false;

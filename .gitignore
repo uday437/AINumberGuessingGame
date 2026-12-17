@@ -1,4 +1,7 @@
-
+# GitHub Copilot hook logs
+.github/hooks/*.log
+# Copilot hook runtime snapshots
+.github/hook-runtime/
 target/
 .idea/
 .vscode/

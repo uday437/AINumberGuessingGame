@@ -17,18 +17,18 @@ public class GameService {
 
     public synchronized GameResult guess(int number) {
 
-        if (number < 1 || number > 100) {
-            throw new IllegalArgumentException(
-                    "Enter a number between 1 and 100."
-            );
-        }
-
         if (gameOver) {
             return new GameResult(
                     "Game over! Start a new game.",
                     attempts,
                     false,
                     true
+            );
+        }
+
+        if (number < 1 || number > 100) {
+            throw new IllegalArgumentException(
+                    "Enter a number between 1 and 100."
             );
         }
 
@@ -41,6 +41,17 @@ public class GameService {
                     "Congratulations! You guessed correctly!",
                     attempts,
                     true,
+                    true
+            );
+        }
+
+        if (attempts == 10) {
+            gameOver = true;
+
+            return new GameResult(
+                    "Game over! You have used all 10 attempts.",
+                    attempts,
+                    false,
                     true
             );
         }
